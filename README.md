@@ -5,7 +5,7 @@
 **A continuous 1.3 km 3D ocean in vanilla JavaScript and Babylon.js.**  
 Swim from sunlit coral heads to black hydrothermal spires, catalog 53 marine species, and follow glowing shoals out to nine leviathans patrolling the survey rim.
 
-[![Play Live](https://img.shields.io/badge/Play_Live-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pelagic-natural-light.pages.dev)
+[![Play Live](https://img.shields.io/badge/Play_Live-Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://pelagic-natural-light.harisharraz02.workers.dev)
 [![Engine](https://img.shields.io/badge/Babylon.js-9.40.0-BB464B?style=for-the-badge&logo=babylondotjs&logoColor=white)](https://www.babylonjs.com/)
 [![Build](https://img.shields.io/badge/Build_Step-Zero-0E7C7B?style=for-the-badge)](#quick-start)
 [![Species](https://img.shields.io/badge/Field_Journal-53_Species-1B4965?style=for-the-badge)](#the-12-dive-sites)
@@ -203,7 +203,7 @@ Drag open water to look around, drag the left virtual swim pad to move (push lig
 
 ### Play Online
 
-Open the live Cloudflare Pages deployment in any modern browser: **[pelagic-natural-light.pages.dev](https://pelagic-natural-light.pages.dev)**. Progress (journal, field notebook, expedition album, and graphics tier) saves automatically in browser `localStorage`.
+Open the live Cloudflare deployment in any modern browser: **[pelagic-natural-light.harisharraz02.workers.dev](https://pelagic-natural-light.harisharraz02.workers.dev)**. Progress (journal, field notebook, expedition album, and graphics tier) saves automatically in browser `localStorage`.
 
 ### Run Locally (Offline, Zero npm Install)
 
@@ -222,17 +222,20 @@ python3 "Start Pelagic.py"
 
 The launcher serves `game/` locally on `http://127.0.0.1:8000/` and opens your browser automatically. Pass `--port 8080` or `--no-browser` if needed.
 
-### Deploy Your Own Copy on Cloudflare Pages
+### Deploy Your Own Copy on Cloudflare
 
-Pelagic requires no build step and no server runtime.
+Pelagic ships with `wrangler.jsonc` configured to serve `game/` directly as static assets on Cloudflare Workers with zero build step.
 
+**Via Wrangler CLI**
+```bash
+npx wrangler deploy
+```
+
+**Via Cloudflare Git Integration**
 1. Fork or push this repository to GitHub.
-2. In the Cloudflare Dashboard, open **Workers & Pages > Create > Pages > Import an existing Git repository**.
-3. Select your repository and configure:
-   - **Production branch**: `main`
-   - **Build command**: *(leave empty)*
-   - **Build output directory**: `game`
-4. Click **Save and Deploy**. Every push to `main` deploys globally on Cloudflare's edge network.
+2. In the Cloudflare Dashboard, open **Workers & Pages > Create > Import a repository**.
+3. Select this repository. Cloudflare reads `wrangler.jsonc` automatically (assets directory: `game`, deploy command: `npx wrangler deploy`).
+4. Click **Deploy**. Every push to `main` redeploys globally on Cloudflare's edge network.
 
 ---
 
@@ -240,6 +243,7 @@ Pelagic requires no build step and no server runtime.
 
 ```text
 pelagic-natural-light/
+├── wrangler.jsonc               # Cloudflare Workers static assets config (serves game/)
 ├── Start Pelagic.bat            # Windows launcher (checks Python 3.9+)
 ├── Start Pelagic.py             # Local ThreadingHTTPServer for game/
 ├── README.txt                   # Original offline release notes (v16)
