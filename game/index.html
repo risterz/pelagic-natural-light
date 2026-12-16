@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#072531">
+  <meta name="description" content="Explore 12 dive sites in a 3D ocean 1.3 km across. Follow a whale shark, find crabs and oysters on the seafloor, and record wildlife in your field journal.">
+  <title>PELAGIC: Natural Light</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23072531'/%3E%3Cpath d='M4 18C12 19 13 8 22 9s9 8 9 8M5 23C14 24 18 8 31 20M10 27c8 1 10-11 20-3' stroke='%239ef6e5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 54 45">
+      <path d="M3 22C16 25 18 4 34 6c10 1 15 10 16 16C46 15 41 12 34 13 21 14 18 32 4 29M8 35c14 3 18-15 28-15 6 0 10 3 13 8M16 40c11 1 13-13 21-13 5 0 7 3 9 6M28 40c6-5 6-9 13-3"/>
+    </symbol>
+    <symbol id="i-submerge" viewBox="0 0 24 24">
+      <path d="M12 2v12m-5-5 5 5 5-5M2 19.5q2 2 5 0t5 0 5 0 5 0"/>
+    </symbol>
+    <symbol id="i-depth" viewBox="0 0 24 24"><path d="M3 5q2 1.5 4.5 0t4.5 0 4.5 0T21 5M12 9v12m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-5v16l-5-5H3zM16 8a5.5 5.5 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.8 2.4C12.2 12.5 12 12.6 12 14M12 17h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9Q7 3 8.9 4.1l11 7Q21.3 12 20 13l-11 7Q7 21.1 7 19.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2.3-1.9-6-2.2-9-1v14c3.4-1.1 6.3-.6 9 1 2.7-1.6 5.6-2.1 9-1V5c-3-1.2-6.7-.9-9 1v14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3.2L9 4h6l1.8 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-expedition" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m17 7-3.2 6.8L7 17l3.2-6.8ZM10.2 10.2l3.6 3.6"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M4.5 9.5a7.5 7.5 0 0 1 15 0M2 13q2.5 2 5 0t5 0 5 0 5 0M2 18q2.5 2 5 0t5 0 5 0 5 0"/></symbol>
+    <symbol id="i-current" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M3 12h15a3.5 3.5 0 1 0-3.2-5M2 16h10a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="i-blackwater" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 0 15 4 9 9 0 0 1-9-12 8 8 0 0 0-6 8Z"/><circle cx="18" cy="5" r="1.2"/><circle cx="15" cy="10" r=".65"/><circle cx="21" cy="11" r=".45"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H5Q3 3 3 5v3m0 8v3q0 2 2 2h3m8 0h3q2 0 2-2v-3m0-8V5q0-2-2-2h-3"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="i-echo" viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 11 3-15 3 13 2-6 1 2h3"/></symbol>
+    <symbol id="i-trails" viewBox="0 0 24 24"><path d="M7 11c4.5-5.5 10-5 15 0-5 5-10.5 5.5-15 0Zm0 0L2 7v8zM16.8 10.3h.1M5 20h1m4-1h1m4-1h1"/></symbol>
+    <symbol id="i-flashlight" viewBox="0 0 24 24">
+      <path transform="rotate(45 12 12)" d="M7 6h10v3l-2.5 3v8a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 20v-8L7 9zM7 9h10M12 14v1M12 3V1M8 3.5 7 2m9 1.5L17 2"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5m6-13V21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="2.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-boost" viewBox="0 0 24 24"><path d="m5 19 7-7 7 7M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="m3 3 18 18M9.6 5.2c5-1 9.4 1.8 12.2 6.8a16.4 16.4 0 0 1-3.1 4.1M5.7 7A16 16 0 0 0 2 12c3.6 6.5 9.4 8.6 15 5.3M9 9.5a3.8 3.8 0 0 0 5.5 5.4"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24"><path d="M2 12c5-9.2 15-9.2 20 0-5 9.2-15 9.2-20 0z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M8 4v5H3m13-5v5h5M3 15h5v5m8 0v-5h5"/></symbol>
+  </svg>
+
+  <main id="expedition" aria-label="Pelagic: Natural Light">
+    <canvas id="world" tabindex="-1" aria-label="Pelagic: Natural Light, interactive ocean. Drag to look around, or press the question mark key for controls."></canvas>
+    <div id="overlay">
+      <header id="top">
+        <div class="identity">
+          <div class="brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Pelagic<span class="renderer-note">Software 3D</span></div>
+          <div class="in-dive" id="location">Sunlit Reef</div>
+          <button type="button" id="forecast-quick" class="in-dive" data-action="forecast" aria-keyshortcuts="N" aria-haspopup="dialog" title="Dive forecast (N)"><svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg><span data-weather>Clear Water</span><kbd aria-hidden="true">N</kbd></button>
+        </div>
+        <div class="in-dive" id="compass" aria-label="Bearing">
+          <div class="tape" aria-hidden="true"><div id="ticks"></div></div>
+          <div class="bearing"><span id="bearing">000°</span><span id="cardinal">N</span></div>
+        </div>
+        <div class="tools">
+          <button id="expeditions-quick" class="in-dive" data-action="expeditions" type="button" aria-keyshortcuts="G" title="Expeditions (G)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-expedition"/></svg>Expeditions<kbd aria-hidden="true">G</kbd></button>
+          <button class="round in-dive" id="hide" data-action="hide" aria-keyshortcuts="H" title="Hide controls (H)" aria-label="Hide controls"><svg aria-hidden="true"><use href="#i-hide"/></svg></button>
+          <button class="round" id="sound" data-action="sound" type="button" title="Turn on sound" aria-label="Sound" aria-pressed="false"><svg aria-hidden="true"><use href="#i-muted"/></svg></button>
+          <button class="round" data-action="help" aria-keyshortcuts="?" title="Dive controls (?)" aria-label="Dive controls" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+          <button class="round" data-action="settings" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-settings"/></svg></button>
+        </div>
+      </header>
+      <section id="welcome" aria-busy="true" aria-labelledby="title">
+        <h1 id="title">Natural <em>Light</em></h1>
+        <p id="intro">Swim from the sunlit reef to Midnight Ridge.</p>
+        <div class="launch">
+          <button id="start" class="primary" data-action="start" aria-keyshortcuts="Enter" disabled><svg aria-hidden="true"><use href="#i-submerge"/></svg><span id="start-label" aria-live="polite">Loading</span><span class="spinner" aria-hidden="true"></span></button>
+          <button id="guided" class="ghost" data-action="guided" disabled><svg aria-hidden="true"><use href="#i-play"/></svg>Guided tour</button>
+        </div>
+        <button type="button" id="forecast-start" data-action="forecast" aria-keyshortcuts="N" aria-haspopup="dialog" title="Choose dive conditions (N)" disabled>
+          <span><svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg>Forecast <strong data-weather>Clear Water</strong><kbd class="desktop" aria-hidden="true">N</kbd></span>
+          <span data-clue></span>
+        </button>
+        <noscript>Enable JavaScript in your browser to start the dive.</noscript>
+      </section>
+      <div id="fix" hidden>
+        <span id="fix-place"></span>
+        <span class="fix-depth"><svg aria-hidden="true"><use href="#i-depth"/></svg><span id="fix-depth"></span></span>
+      </div>
+      <div id="instruments" class="in-dive" role="region" aria-label="Dive instruments">
+        <div id="reticle" aria-hidden="true"><i></i></div>
+        <div id="target" hidden><span id="target-name"></span><span id="target-distance"></span></div>
+        <div id="following" hidden><span></span><button data-action="stop" title="Return to free swim" aria-label="Return to free swim"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <button id="echo" data-action="echo" type="button" title="Glide north to the survey boundary (E)" aria-keyshortcuts="E" hidden><svg aria-hidden="true"><use href="#i-echo"/></svg>Follow the echo<kbd class="desktop" aria-hidden="true">E</kbd></button>
+        <button id="surveyLog" data-action="survey" type="button" title="Read survey log (E)" aria-keyshortcuts="E" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#i-book"/></svg>Read survey log<kbd class="desktop" aria-hidden="true">E</kbd></button>
+        <button id="minimap" data-action="map" aria-keyshortcuts="M" aria-label="Open dive map" title="Dive map (M)" aria-haspopup="dialog">
+          <span class="chart" id="small-chart" aria-hidden="true"></span>
+          <span class="map-link">Dive map <kbd>M</kbd></span>
+        </button>
+        <div id="depth" aria-label="Depth">
+          <div class="ruler" aria-hidden="true"><div id="depth-ticks"></div></div>
+          <div class="depth-readout"><span id="depth-value">7.0</span><span>m</span></div>
+        </div>
+        <div id="hint" hidden>
+          <span class="desktop">Drag to look · WASD to swim · F to scan<span class="lamp-tip"> · B for light</span><span class="map-tip"> · M for map</span><span class="expedition-tip"> · G for Expeditions</span></span>
+          <span class="mobile">Drag to look · Tap to scan · ? for Expeditions</span>
+          <button data-action="dismiss" title="Dismiss tip" aria-label="Dismiss tip"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <nav id="dock" aria-label="Dive actions">
+          <button id="map-tool" data-action="map" aria-keyshortcuts="M" title="Dive map (M)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-map"/></svg>Map</button>
+          <button data-action="journal" aria-keyshortcuts="J" title="Field journal (J)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-book"/></svg>Journal<span id="counter"></span></button>
+          <button class="scan" data-action="scan" aria-keyshortcuts="F" title="Scan wildlife (F)"><svg aria-hidden="true"><use href="#i-scan"/></svg>Scan</button>
+          <button id="flashlight" data-action="flashlight" type="button" title="Turn on flashlight (B)" aria-label="Flashlight" aria-pressed="false" aria-keyshortcuts="B"><svg aria-hidden="true"><use href="#i-flashlight"/></svg>Light</button>
+          <button data-action="photo" aria-keyshortcuts="P" title="Take a photo (P)"><svg aria-hidden="true"><use href="#i-camera"/></svg>Photo</button>
+          <button id="watch" data-action="watch" type="button" aria-keyshortcuts="V" aria-label="Watch turtle" aria-pressed="false" title="Watch turtle (V)"><span>Watch<span class="detail"> turtle</span></span></button>
+          <button id="tour" data-action="tour" aria-keyshortcuts="T" aria-pressed="false" title="Guided tour (T)"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Tour</span></button>
+        </nav>
+        <div class="touch" id="stick">
+          <div data-swim-pad aria-label="Drag to swim" role="group">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M46 12l4-4 4 4M46 88l4 4 4-4M12 46l-4 4 4 4M88 46l4 4-4 4"/></svg>
+            <div data-swim-thumb></div>
+          </div>
+          <button data-swim="boost" class="round" aria-label="Hold to swim faster"><svg aria-hidden="true"><use href="#i-boost"/></svg></button>
+        </div>
+        <div class="touch" id="rise-sink">
+          <button data-swim="up" class="round" aria-label="Swim up"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+          <button data-swim="down" class="round" aria-label="Swim down"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="photo-tools" hidden>
+      <button class="round" data-action="photo" aria-keyshortcuts="P" aria-label="Take a photo" title="Take a photo (P)"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button class="round" data-action="hide" aria-keyshortcuts="H" aria-label="Show controls" title="Show controls (H)"><svg aria-hidden="true"><use href="#i-show"/></svg></button>
+    </div>
+    <div class="toast" id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <div id="route-sectors" role="group" aria-label="Show trails and echoes by sector">
+        <span aria-hidden="true">9 echoes</span>
+        <button type="button" data-sector="north" aria-controls="wildlife-trails boundary-echoes" aria-pressed="true" title="North: 315°, 000°, 045°">North</button>
+        <button type="button" data-sector="east" aria-controls="wildlife-trails boundary-echoes" aria-pressed="false" title="East: 075°, 110°, 150°">East</button>
+        <button type="button" data-sector="west" aria-controls="wildlife-trails boundary-echoes" aria-pressed="false" title="South and west: 190°, 230°, 270°">South &amp; West</button>
+      </div>
+      <button class="round" data-action="close" aria-label="Close panel" title="Close (Esc)" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <section id="journal-panel" hidden>
+      <div class="journal-summary"><span id="progress-label"></span><progress id="progress" value="0" aria-label="Species recorded"></progress></div>
+      <div class="journal-search">
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="filter" type="search" placeholder="Species or site" aria-label="Search by species or dive site" autocomplete="off"></label>
+        <button type="button" id="seafloor" aria-pressed="false" aria-controls="entries" title="Show only seafloor wildlife">Seafloor</button>
+      </div>
+      <div id="entries" class="scroll" aria-label="Species list"></div>
+    </section>
+    <section id="forecast-panel" class="scroll" aria-label="Dive conditions" hidden>
+      <p id="forecast-intro">Choose your dive conditions. You can switch again without leaving your spot.</p>
+      <div class="field-tools">
+        <button type="button" data-condition="surprise" title="Switch to a different condition"><svg aria-hidden="true"><use href="#i-reset"/></svg>Surprise Me</button>
+        <button type="button" data-action="notebook" aria-controls="notebook-panel"><svg aria-hidden="true"><use href="#i-book"/></svg>Field notebook<span data-note-count></span></button>
+      </div>
+      <div id="forecast-options" role="group" aria-label="Choose dive conditions" aria-describedby="forecast-intro"></div>
+    </section>
+    <section id="notebook-panel" class="scroll" aria-label="Wildlife observations" hidden>
+      <div class="field-tools">
+        <button type="button" data-action="forecast" aria-controls="forecast-panel" aria-keyshortcuts="N"><svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg>Forecast<span data-weather>Clear Water</span></button>
+        <button type="button" data-action="expeditions" class="in-dive" aria-controls="expeditions-panel" aria-keyshortcuts="G"><svg aria-hidden="true"><use href="#i-camera"/></svg>Photo assignments</button>
+      </div>
+      <p id="notebook-help">Scan or photograph a glowing shoal, a giant, or a seafloor assignment in action. Find the same subject in different conditions to compare its behavior.</p>
+      <p id="notebookStorage" hidden>Storage unavailable. These observations will last for this visit.</p>
+      <div id="notes"></div>
+    </section>
+    <section id="expeditions-panel" class="scroll" aria-label="Expedition album" hidden>
+      <div class="album-intro">
+        <div>
+          <div class="assignment-title"><h3>Photo assignments</h3><span id="missionCount" role="status"></span></div>
+          <p>Choose an echo or approach a small animal. Wait for the right moment, then use Photo<span class="desktop"> (P)</span>. Your best shot stays here.</p>
+        </div>
+        <button type="button" id="wideLens" data-action="wideLens" aria-keyshortcuts="X" aria-pressed="false" aria-label="Wide lens" title="Fit more of a giant in the frame (X)">
+          <svg aria-hidden="true"><use href="#i-enter"/></svg>Wide lens<kbd class="desktop" aria-hidden="true">X</kbd><span>Off</span>
+        </button>
+      </div>
+      <div class="album-tools">
+        <div id="mission-filter" role="group" aria-label="Show photo assignments">
+          <button type="button" data-kind="all" aria-controls="missions" aria-pressed="true">All</button>
+          <button type="button" data-kind="giants" aria-controls="missions" aria-pressed="false">Giants</button>
+          <button type="button" data-kind="seafloor" aria-controls="missions" aria-pressed="false">Seafloor</button>
+        </div>
+        <div class="field-tools">
+          <button id="forecast-expeditions" type="button" data-action="forecast" aria-controls="forecast-panel" aria-keyshortcuts="N"><svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg>Forecast<span data-weather>Clear Water</span></button>
+          <button type="button" data-action="notebook" aria-controls="notebook-panel"><svg aria-hidden="true"><use href="#i-book"/></svg>Field notebook<span data-note-count></span></button>
+        </div>
+      </div>
+      <p id="albumStorage" hidden>Storage unavailable. New photos and notes will only stay here for this dive.</p>
+      <div id="missions"></div>
+      <article id="surveyRecord" aria-labelledby="surveyTitle" tabindex="-1">
+        <div><svg aria-hidden="true"><use href="#i-book"/></svg><h3 id="surveyTitle">Missing survey log</h3><span id="recordState"></span></div>
+        <p id="surveyText"></p>
+      </article>
+    </section>
+    <section id="map-panel" class="scroll" aria-label="Dive destinations" hidden>
+      <button type="button" id="forecast-map" data-action="forecast" aria-controls="forecast-panel" aria-keyshortcuts="N">
+        <svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg>Forecast <strong data-weather>Clear Water</strong><span data-clue></span><kbd class="desktop" aria-hidden="true">N</kbd>
+      </button>
+      <div id="wildlife-trails" class="route-group" role="group" aria-labelledby="trail-label" aria-describedby="trail-note">
+        <div class="route-heading">
+          <span id="trail-label"><svg aria-hidden="true"><use href="#i-trails"/></svg>Swim the wildlife trails</span>
+          <span id="trail-note">Glide to the start, then follow the glow.</span>
+        </div>
+        <div class="route-buttons">
+          <button type="button" data-trail="northwest" aria-labelledby="name-nw" aria-describedby="cue-nw"><span aria-hidden="true" id="cue-nw">NW <small>Jellies</small></span><b id="name-nw">Violet Drift</b></button>
+          <button type="button" data-trail="north" aria-labelledby="name-n" aria-describedby="cue-n"><span aria-hidden="true" id="cue-n">N <small>Lanternfish</small></span><b id="name-n">Lantern Run</b></button>
+          <button type="button" data-trail="northeast" aria-labelledby="name-ne" aria-describedby="cue-ne"><span aria-hidden="true" id="cue-ne">NE <small>Squid</small></span><b id="name-ne">Amber Current</b></button>
+          <button type="button" data-trail="eastnortheast" aria-labelledby="name-ene" aria-describedby="cue-ene" hidden><span aria-hidden="true" id="cue-ene">ENE <small>Lanternfish</small></span><b id="name-ene">Starwake</b></button>
+          <button type="button" data-trail="eastsoutheast" aria-labelledby="name-ese" aria-describedby="cue-ese" hidden><span aria-hidden="true" id="cue-ese">ESE <small>Jellies</small></span><b id="name-ese">Pearl Veil</b></button>
+          <button type="button" data-trail="southeast" aria-labelledby="name-se" aria-describedby="cue-se" hidden><span aria-hidden="true" id="cue-se">SE <small>Squid</small></span><b id="name-se">Cinder Pass</b></button>
+          <button type="button" data-trail="south" aria-labelledby="name-s" aria-describedby="cue-s" hidden><span aria-hidden="true" id="cue-s">S <small>Jellies</small></span><b id="name-s">Lilac Rise</b></button>
+          <button type="button" data-trail="southwest" aria-labelledby="name-sw" aria-describedby="cue-sw" hidden><span aria-hidden="true" id="cue-sw">SW <small>Lanternfish</small></span><b id="name-sw">Silver Shoal</b></button>
+          <button type="button" data-trail="west" aria-labelledby="name-w" aria-describedby="cue-w" hidden><span aria-hidden="true" id="cue-w">W <small>Squid</small></span><b id="name-w">Firefly Cut</b></button>
+        </div>
+      </div>
+      <div id="boundary-echoes" class="route-group" role="group" aria-labelledby="echo-label" aria-describedby="echo-note">
+        <div class="route-heading">
+          <span id="echo-label"><svg aria-hidden="true"><use href="#i-echo"/></svg>Boundary echoes</span>
+          <span id="echo-note">Glide straight to the dark edge.</span>
+        </div>
+        <div class="route-buttons">
+          <button type="button" data-boundary-echo="northwest" title="Glide northwest to 80 m"><span aria-hidden="true">315°<small>80 m</small></span>Northwest Echo</button>
+          <button type="button" data-boundary-echo="north" title="Glide north to 71 m"><span aria-hidden="true">000°<small>71 m</small></span>North Echo</button>
+          <button type="button" data-boundary-echo="northeast" title="Glide northeast to 49 m"><span aria-hidden="true">045°<small>49 m</small></span>Northeast Echo</button>
+          <button type="button" data-boundary-echo="eastnortheast" title="Glide east-northeast to 52 m" hidden><span aria-hidden="true">075°<small>52 m</small></span>ENE Echo</button>
+          <button type="button" data-boundary-echo="eastsoutheast" title="Glide east-southeast to 25 m" hidden><span aria-hidden="true">110°<small>25 m</small></span>ESE Echo</button>
+          <button type="button" data-boundary-echo="southeast" title="Glide southeast to 27 m" hidden><span aria-hidden="true">150°<small>27 m</small></span>Southeast Echo</button>
+          <button type="button" data-boundary-echo="south" title="Glide south to 31 m" hidden><span aria-hidden="true">190°<small>31 m</small></span>South Echo</button>
+          <button type="button" data-boundary-echo="southwest" title="Glide southwest to 38 m" hidden><span aria-hidden="true">230°<small>38 m</small></span>Southwest Echo</button>
+          <button type="button" data-boundary-echo="west" title="Glide west to 40 m" hidden><span aria-hidden="true">270°<small>40 m</small></span>West Echo</button>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="atlas">
+          <div id="chart-key"></div>
+          <div id="large-chart" class="chart" role="group" aria-label="Dive sites, wildlife trails and current position, north up"></div>
+          <div class="map-position"><i aria-hidden="true"></i> You <span id="chart-bed"></span><span id="coords"></span></div>
+        </div>
+        <div class="destinations">
+          <div class="sites-heading"><span>Choose a site</span><span>Depth · Wildlife</span></div>
+          <div id="sites" role="group" aria-label="Travel to a dive site"></div>
+        </div>
+      </div>
+    </section>
+    <section id="help-panel" class="scroll" hidden>
+      <button type="button" class="in-dive" id="expeditions" data-action="expeditions" aria-controls="expeditions-panel" aria-keyshortcuts="G"><svg aria-hidden="true"><use href="#i-expedition"/></svg><span>Expeditions<small>Photo missions &amp; survey log</small></span><kbd class="desktop" aria-hidden="true">G</kbd></button>
+      <button type="button" id="forecast-help" data-action="forecast" aria-controls="forecast-panel" aria-keyshortcuts="N" disabled><svg aria-hidden="true"><use data-weather-icon href="#i-forecast"/></svg><span>Dive forecast<small><span data-weather>Clear Water</span> · Field notebook</small></span><kbd class="desktop" aria-hidden="true">N</kbd></button>
+      <p>Change the forecast to see where the shoals gather. The dotted trails on your map move with them. Revisit a subject in a second condition to compare your observations in the field notebook.</p>
+      <p>Choose a pin or a site name, or swim there yourself. The circular dive map spans 1.3 km. Dashed rings are 100 m apart. Solid contours show the seafloor at 5 m intervals.</p>
+      <p>Each site lists your arrival depth and how many of its species you’ve recorded. The Cargo Hold is inside The Wreck. Choose it from the list to go inside.</p>
+      <p>Tap a creature or center it in the circle and choose Scan. Open your journal to follow a species you’ve recorded. Approach slowly to avoid startling schools; fast swims close to the seabed can stir up silt.</p>
+      <p>In the journal, select Seafloor and open an entry. Choose Approach for a close view of crabs, oysters and other small animals. Scan to record them, then swim or drag to leave the close-up.</p>
+      <p>Choose Watch to glide alongside the hawksbill at eye level. You can still scan and take photos. Swim or select × to leave the camera.</p>
+      <p>Choose a sector at the top of the dive map. Each sector has three wildlife trails. Choose one to glide to its start, then swim along the dotted line from one group of glowing animals to the next. Scan a trail animal for the next bearing, distance and depth.</p>
+      <p>To skip the swim, choose the matching signal directly below the trail under Boundary echoes. Watch the dark for a few seconds. Swim or drag to take control at any time.</p>
+      <p>At Midnight Ridge, choose Follow the echo or press E for the North Echo at 71 m.</p>
+      <p>In Expeditions, try the wide lens to fit more of a giant in the frame. If you find the old survey station, swim inside and approach the green scope to read the log.</p>
+      <dl class="controls mobile">
+        <div><dt>Look around</dt><dd>Drag open water</dd></div>
+        <div><dt>Swim</dt><dd>Drag the stick; move it gently to approach wildlife</dd></div>
+        <div><dt>Rise / descend</dt><dd>Hold the right buttons</dd></div>
+        <div><dt>Boost</dt><dd>Hold the double chevron</dd></div>
+        <div><dt>Flashlight</dt><dd>Tap Light to toggle</dd></div>
+        <div><dt>Wildlife camera</dt><dd>Tap Watch to toggle</dd></div>
+      </dl>
+      <dl class="controls desktop">
+        <div><dt>Swim</dt><dd>W A S D &nbsp; / &nbsp; Arrow keys</dd></div>
+        <div><dt>Look around</dt><dd>Drag &nbsp; / &nbsp; U O I K</dd></div>
+        <div id="pointer-help" hidden><dt>Lock / release cursor</dt><dd>L &nbsp; / &nbsp; Esc</dd></div>
+        <div><dt>Rise / descend</dt><dd>Space &nbsp; / &nbsp; C or Ctrl</dd></div>
+        <div><dt>Swim faster / slower</dt><dd>Hold Shift / hold Z</dd></div>
+        <div><dt>Scan / journal</dt><dd>F &nbsp; / &nbsp; J</dd></div>
+        <div><dt>Toggle flashlight</dt><dd>B</dd></div>
+        <div><dt>Watch turtle</dt><dd>V</dd></div>
+        <div><dt>Photo / hide controls</dt><dd>P &nbsp; / &nbsp; H</dd></div>
+        <div><dt>Expeditions / wide lens</dt><dd>G &nbsp; / &nbsp; X</dd></div>
+        <div><dt>Forecast &amp; field notebook</dt><dd>N</dd></div>
+        <div><dt>Read log / follow echo</dt><dd>E when prompted</dd></div>
+        <div><dt>Dive map / change site</dt><dd>M &nbsp; / &nbsp; 1–9</dd></div>
+        <div><dt>Enter wreck’s hold</dt><dd>5</dd></div>
+        <div><dt>Kelp Cathedral</dt><dd>6</dd></div>
+        <div><dt>Glass Caverns</dt><dd>7</dd></div>
+        <div><dt>Smoker Fields</dt><dd>8</dd></div>
+        <div><dt>Shimmergrass Banks</dt><dd>9</dd></div>
+        <div><dt>Sites 10–12</dt><dd>Choose on map</dd></div>
+        <div><dt>Guided tour / reset view</dt><dd>T &nbsp; / &nbsp; R</dd></div>
+        <div><dt>Controls / close</dt><dd>? &nbsp; / &nbsp; Esc</dd></div>
+      </dl>
+    </section>
+    <section id="settings-panel" class="scroll" hidden>
+      <div class="setting">
+        <div>Graphics</div>
+        <div class="segment" role="group" aria-label="Graphics quality">
+          <button data-action="lite" aria-pressed="false">Lite</button>
+          <button data-action="high" aria-pressed="true">High</button>
+          <button data-action="ultra" aria-pressed="false">Ultra</button>
+        </div>
+      </div>
+      <p id="graphics-note" role="status">High balances detail and smooth movement.</p>
+      <p class="renderer-note">This dive is using software 3D. For the full lighting and surface detail, enable hardware acceleration and reload.</p>
+      <button class="setting" data-action="sound" aria-pressed="false"><span>Underwater sound</span><span id="audio-mode">Off</span></button>
+      <button class="setting" id="full" data-action="full" hidden><span>Full screen</span><svg aria-hidden="true"><use href="#i-enter"/></svg></button>
+      <button class="setting in-dive" data-action="reset" aria-keyshortcuts="R"><span>Reset view</span><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+    </section>
+  </dialog>
+  <script src="./vendor/babylon.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
